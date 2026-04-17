@@ -1,0 +1,1003 @@
+/* ============================================
+   CSS Variables & Theme Configuration
+   ============================================ */
+:root {
+    /* Background colors */
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #0f0f1a;
+    --bg-card: #16213e;
+    --bg-card-hover: #1c2a4a;
+    --bg-header: #0d1b2a;
+    --bg-footer: #0d1b2a;
+
+    /* Text colors */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --text-muted: #6c6c7c;
+
+    /* Status colors - Green (达标) */
+    --status-green: #00c853;
+    --status-green-bg: rgba(0, 200, 83, 0.15);
+    --status-green-border: #00c853;
+
+    /* Status colors - Yellow (预警) */
+    --status-yellow: #ffc107;
+    --status-yellow-bg: rgba(255, 193, 7, 0.15);
+    --status-yellow-border: #ffc107;
+
+    /* Status colors - Red (超标) */
+    --status-red: #ff1744;
+    --status-red-bg: rgba(255, 23, 68, 0.15);
+    --status-red-border: #ff1744;
+
+    /* Trend colors */
+    --trend-up: #ff1744;
+    --trend-down: #00c853;
+    --trend-stable: #6c6c7c;
+
+    /* UI Colors */
+    --border-color: #2a2a4a;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --overlay-bg: rgba(0, 0, 0, 0.8);
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   Header Styles
+   ============================================ */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.hospital-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-md);
+}
+
+.logo-text {
+    font-size: 28px;
+}
+
+.hospital-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.hospital-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.ward-name {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.header-center {
+    display: flex;
+    align-items: center;
+}
+
+.dept-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 16px;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    outline: none;
+    min-width: 160px;
+    transition: var(--transition-fast);
+}
+
+.dept-select:hover,
+.dept-select:focus {
+    border-color: var(--status-green);
+}
+
+.dept-select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-primary);
+    transition: var(--transition-fast);
+}
+
+.btn-icon:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--status-green);
+}
+
+.clock {
+    font-size: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+}
+
+/* ============================================
+   Main Content - Metrics Grid
+   ============================================ */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   Footer Styles
+   ============================================ */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--bg-footer);
+    border-top: 1px solid var(--border-color);
+    height: 50px;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.refresh-interval {
+    color: var(--text-muted);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.status-dot-green {
+    background-color: var(--status-green);
+    box-shadow: 0 0 8px var(--status-green);
+}
+
+.status-dot-yellow {
+    background-color: var(--status-yellow);
+    box-shadow: 0 0 8px var(--status-yellow);
+}
+
+.status-dot-red {
+    background-color: var(--status-red);
+    box-shadow: 0 0 8px var(--status-red);
+    animation: pulse-fast 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes pulse-fast {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.last-refresh {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   Metric Card Component
+   ============================================ */
+.metric-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+    transition: var(--transition-fast);
+    cursor: default;
+}
+
+/* Left status color bar */
+.metric-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background-color: var(--status-green);
+    transition: var(--transition-fast);
+}
+
+/* Status variants */
+.metric-card.status-green::before {
+    background-color: var(--status-green);
+}
+
+.metric-card.status-yellow::before {
+    background-color: var(--status-yellow);
+}
+
+.metric-card.status-red::before {
+    background-color: var(--status-red);
+}
+
+/* Card hover effect (subtle, TV-friendly) */
+.metric-card:hover {
+    background-color: var(--bg-card-hover);
+    transform: scale(1.01);
+}
+
+/* Card header - metric name */
+.metric-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-sm);
+    line-height: 1.3;
+}
+
+/* Card body - value display */
+.metric-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+    padding-left: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.metric-current-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.metric-unit {
+    font-size: 16px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.metric-target-row {
+    padding-left: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.metric-target {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.metric-target-value {
+    color: var(--text-secondary);
+}
+
+/* Trend indicator */
+.metric-trend {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding-left: var(--spacing-sm);
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.trend-arrow {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.trend-text {
+    color: var(--text-secondary);
+}
+
+/* Trend: UP (超标恶化) - Red */
+.metric-card.status-red .trend-arrow {
+    color: var(--trend-up);
+}
+
+/* Trend: DOWN (达标改善) - Green */
+.metric-card.status-green .trend-arrow {
+    color: var(--trend-down);
+}
+
+/* Trend: STABLE - Gray */
+.metric-card .trend-arrow.trend-stable {
+    color: var(--trend-stable);
+}
+
+/* Change percent styling */
+.change-percent {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.metric-card.status-red .change-percent {
+    color: var(--trend-up);
+}
+
+.metric-card.status-green .change-percent {
+    color: var(--trend-down);
+}
+
+/* Alert badge on card (top right corner) */
+.alert-badge {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 12px;
+    height: 12px;
+    background-color: var(--status-red);
+    border-radius: 50%;
+    animation: pulse-fast 1s infinite;
+}
+
+/* Card content wrapper (for mini chart space) */
+.metric-chart-area {
+    padding-left: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    height: 50px;
+}
+
+.metric-chart-canvas {
+    width: 100%;
+    height: 50px;
+}
+
+/* ============================================
+   Loading Overlay
+   ============================================ */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--overlay-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-spinner {
+    text-align: center;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--bg-card);
+    border-top-color: var(--status-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-md);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-spinner p {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+/* ============================================
+   Alert Modal
+   ============================================ */
+.alert-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--overlay-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+.alert-modal-content {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+.alert-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    background-color: var(--status-red-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.alert-modal-header h2 {
+    color: var(--status-red);
+    font-size: 20px;
+    margin: 0;
+}
+
+.alert-modal-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 28px;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: var(--transition-fast);
+}
+
+.alert-modal-close:hover {
+    background-color: var(--bg-card-hover);
+    color: var(--text-primary);
+}
+
+.alert-modal-body {
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+/* Alert Item Styles */
+.alert-item {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    border-left: 4px solid var(--status-red);
+}
+
+.alert-item:last-child {
+    margin-bottom: 0;
+}
+
+.alert-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.alert-dept {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.alert-severity {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.alert-severity.high {
+    background-color: var(--status-red-bg);
+    color: var(--status-red);
+}
+
+.alert-severity.medium {
+    background-color: var(--status-yellow-bg);
+    color: var(--status-yellow);
+}
+
+.alert-severity.low {
+    background-color: var(--status-green-bg);
+    color: var(--status-green);
+}
+
+.alert-item-body {
+    margin-bottom: var(--spacing-md);
+}
+
+.alert-metric-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.alert-metric-values {
+    display: flex;
+    gap: var(--spacing-lg);
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.alert-metric-values strong {
+    color: var(--status-red);
+}
+
+.alert-current strong {
+    color: var(--status-red);
+}
+
+.alert-target strong {
+    color: var(--text-primary);
+}
+
+.alert-time {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.alert-ack-btn {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 14px;
+    font-weight: 600;
+    background-color: var(--status-red);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.alert-ack-btn:hover {
+    background-color: #ff4569;
+}
+
+.alert-next-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 14px;
+    font-weight: 500;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    margin-top: var(--spacing-md);
+}
+
+.alert-next-btn:hover {
+    border-color: var(--status-green);
+    background-color: var(--bg-card-hover);
+}
+
+/* ============================================
+   No Data Fallback
+   ============================================ */
+.no-data-fallback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--overlay-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+}
+
+.no-data-content {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.no-data-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: var(--spacing-lg);
+}
+
+.no-data-content h2 {
+    color: var(--status-yellow);
+    margin-bottom: var(--spacing-md);
+}
+
+.no-data-content p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.btn-retry {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 16px;
+    background-color: var(--status-green);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-retry:hover {
+    background-color: #00e05f;
+}
+
+/* ============================================
+   TV Mode / Large Screen Optimizations
+   ============================================ */
+@media (min-width: 1600px) {
+    .header {
+        height: 100px;
+        padding: var(--spacing-lg) var(--spacing-xl);
+    }
+
+    .hospital-logo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .logo-text {
+        font-size: 36px;
+    }
+
+    .hospital-name {
+        font-size: 28px;
+    }
+
+    .ward-name {
+        font-size: 18px;
+    }
+
+    .dept-select {
+        font-size: 20px;
+        min-width: 200px;
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .btn-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .clock {
+        font-size: 36px;
+    }
+
+    .main-content {
+        padding: var(--spacing-xl);
+    }
+
+    .metrics-grid {
+        gap: var(--spacing-xl);
+    }
+
+    .footer {
+        height: 60px;
+        font-size: 16px;
+    }
+
+    /* Metric Card TV optimizations */
+    .metric-card {
+        min-height: 220px;
+        padding: var(--spacing-xl);
+    }
+
+    .metric-card::before {
+        width: 10px;
+    }
+
+    .metric-name {
+        font-size: 24px;
+    }
+
+    .metric-current-value {
+        font-size: 72px;
+    }
+
+    .metric-unit {
+        font-size: 20px;
+    }
+
+    .metric-target {
+        font-size: 18px;
+    }
+
+    .metric-target-value {
+        font-size: 18px;
+    }
+
+    .metric-trend {
+        font-size: 18px;
+    }
+
+    .trend-arrow {
+        font-size: 24px;
+    }
+
+    .change-percent {
+        font-size: 18px;
+    }
+
+    .alert-badge {
+        width: 16px;
+        height: 16px;
+        top: var(--spacing-lg);
+        right: var(--spacing-lg);
+    }
+
+    .metric-chart-area {
+        height: 60px;
+    }
+
+    .metric-chart-canvas {
+        height: 60px;
+    }
+}
+
+/* ============================================
+   Fullscreen Mode Adjustments
+   ============================================ */
+body.fullscreen-mode .header-center {
+    display: none;
+}
+
+body.fullscreen-mode .metrics-grid {
+    padding-top: var(--spacing-md);
+}
+
+/* ============================================
+   TV Mode / Large Font Toggle (Manual Override)
+   Activated by clicking "大字模式" button
+   ============================================ */
+body.tv-mode .header {
+    height: 100px;
+    padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+body.tv-mode .hospital-logo {
+    width: 64px;
+    height: 64px;
+}
+
+body.tv-mode .logo-text {
+    font-size: 36px;
+}
+
+body.tv-mode .hospital-name {
+    font-size: 28px;
+}
+
+body.tv-mode .ward-name {
+    font-size: 18px;
+}
+
+body.tv-mode .dept-select {
+    font-size: 20px;
+    min-width: 200px;
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+body.tv-mode .btn-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+}
+
+body.tv-mode .clock {
+    font-size: 36px;
+}
+
+body.tv-mode .main-content {
+    padding: var(--spacing-xl);
+}
+
+body.tv-mode .metrics-grid {
+    gap: var(--spacing-xl);
+}
+
+body.tv-mode .footer {
+    height: 60px;
+    font-size: 16px;
+}
+
+/* TV Mode Metric Card Optimizations */
+body.tv-mode .metric-card {
+    min-height: 220px;
+    padding: var(--spacing-xl);
+}
+
+body.tv-mode .metric-card::before {
+    width: 10px;
+}
+
+body.tv-mode .metric-name {
+    font-size: 24px;
+}
+
+body.tv-mode .metric-current-value {
+    font-size: 72px;
+}
+
+body.tv-mode .metric-unit {
+    font-size: 20px;
+}
+
+body.tv-mode .metric-target {
+    font-size: 18px;
+}
+
+body.tv-mode .metric-target-value {
+    font-size: 18px;
+}
+
+body.tv-mode .metric-trend {
+    font-size: 18px;
+}
+
+body.tv-mode .trend-arrow {
+    font-size: 24px;
+}
+
+body.tv-mode .change-percent {
+    font-size: 18px;
+}
+
+body.tv-mode .alert-badge {
+    width: 16px;
+    height: 16px;
+    top: var(--spacing-lg);
+    right: var(--spacing-lg);
+}
+
+body.tv-mode .metric-chart-area {
+    height: 60px;
+}
+
+body.tv-mode .metric-chart-canvas {
+    height: 60px;
+}
+
+/* TV Mode indicator in header */
+body.tv-mode::before {
+    content: '大字模式';
+    position: fixed;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background-color: var(--status-green);
+    color: var(--bg-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}

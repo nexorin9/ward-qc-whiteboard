@@ -1,0 +1,23 @@
+{
+  "name": "ward-qc-whiteboard",
+  "version": "1.0.0",
+  "description": "病区质控指标实时白板展示系统",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js"
+  },
+  "keywords": [
+    "hospital",
+    "quality-control",
+    "dashboard",
+    "monitoring"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2"
+  }
+}

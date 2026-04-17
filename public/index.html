@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>病区质控战情室</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="hospital-logo" id="hospital-logo">
+                <span class="logo-text">🏥</span>
+            </div>
+            <div class="hospital-info">
+                <h1 class="hospital-name" id="hospital-name">某市第一人民医院</h1>
+                <div class="ward-name" id="ward-name">内科ICU病区</div>
+            </div>
+        </div>
+        <div class="header-center">
+            <select id="dept-select" class="dept-select">
+                <option value="">全院汇总</option>
+            </select>
+        </div>
+        <div class="header-right">
+            <div class="header-actions">
+                <button id="fullscreen-btn" class="btn-icon" title="全屏模式 (F)">
+                    <span>⛶</span>
+                </button>
+                <button id="tv-mode-btn" class="btn-icon" title="大字模式">
+                    <span>🔤</span>
+                </button>
+            </div>
+            <div class="clock" id="clock">00:00:00</div>
+        </div>
+    </header>
+
+    <!-- Main Content: Metric Cards Grid -->
+    <main class="main-content">
+        <div class="metrics-grid" id="metrics-grid">
+            <!-- Metric cards will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-left">
+            <span class="refresh-interval">刷新间隔: <span id="refresh-interval-display">10</span>秒</span>
+        </div>
+        <div class="footer-center">
+            <span class="status-indicator" id="status-indicator">
+                <span class="status-dot status-dot-green"></span>
+                <span id="status-text">数据正常</span>
+            </span>
+        </div>
+        <div class="footer-right">
+            <span class="last-refresh">最后更新: <span id="last-refresh-time">--:--:--</span></span>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>数据加载中...</p>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="alert-modal" id="alert-modal" style="display: none;">
+        <div class="alert-modal-content">
+            <div class="alert-modal-header">
+                <h2>⚠️ 告警提醒</h2>
+                <button class="alert-modal-close" id="alert-modal-close">×</button>
+            </div>
+            <div class="alert-modal-body" id="alert-modal-body">
+                <!-- Alert items will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- No Data Fallback -->
+    <div class="no-data-fallback" id="no-data-fallback" style="display: none;">
+        <div class="no-data-content">
+            <span class="no-data-icon">⚠️</span>
+            <h2>数据获取失败</h2>
+            <p>请检查网络连接或联系管理员</p>
+            <button class="btn-retry" id="btn-retry">重新加载</button>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
